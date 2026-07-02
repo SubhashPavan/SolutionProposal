@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  /* ---- Infosys GenAI "agentic" dark palette ---- */
+  --bg: #030712;
+  --bg-2: #0a0f1e;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-solid: #0c1322;
+  --elevated: rgba(255, 255, 255, 0.06);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+
+  --text: #f8fafc;
+  --text-dim: #94a3b8;
+  --text-faint: #64748b;
+
+  --accent: #3b82f6;   /* blue */
+  --accent-2: #60a5fa; /* light blue */
+  --accent-3: #8b5cf6; /* violet */
+  --amber: #fbbf24;
+  --positive: #34d399; /* emerald */
+
+  --grad-hero: linear-gradient(100deg, #60a5fa 0%, #a78bfa 45%, #fbbf24 100%);
+  --glow-accent: 0 0 0 1px rgba(59, 130, 246, 0.4), 0 8px 40px -8px rgba(59, 130, 246, 0.55);
+}
+
+* {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* Ambient aurora field behind everything */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48rem 48rem at 16% -10%, rgba(59, 130, 246, 0.2), transparent 60%),
+    radial-gradient(42rem 42rem at 90% 2%, rgba(139, 92, 246, 0.16), transparent 60%),
+    radial-gradient(48rem 48rem at 74% 112%, rgba(251, 191, 36, 0.1), transparent 60%),
+    var(--bg);
+}
+.aurora::after {
+  /* blueprint grid, like the Infosys studio */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 35%, black, transparent 90%);
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+}
+
+/* Glass surfaces */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+.glass-solid {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--hairline);
+}
+
+.gradient-text {
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad-border {
+  position: relative;
+}
+.grad-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgba(99, 102, 241, 0.7), rgba(34, 211, 238, 0.35), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5), 0 0 30px 4px rgba(34, 211, 238, 0.35); }
+  50% { box-shadow: 0 0 0 14px rgba(99, 102, 241, 0), 0 0 46px 10px rgba(34, 211, 238, 0.5); }
+}
+.pulse-glow { animation: pulse-glow 1.8s ease-in-out infinite; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 3.2s linear infinite; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Injected slide SVGs scale to their frame */
+.slide-svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Thin custom scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 99px; }

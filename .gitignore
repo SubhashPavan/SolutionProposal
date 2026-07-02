@@ -1,0 +1,34 @@
+# ---- Secrets (NEVER commit) ----
+.env
+**/.env
+*.env
+!*.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ---- Node / frontend ----
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+*.tsbuildinfo
+
+# ---- Editors / OS ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# ---- Scratch ----
+_render.mjs
+_r.mjs
+*.tmp
